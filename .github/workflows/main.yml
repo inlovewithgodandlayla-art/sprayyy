@@ -21,4 +21,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SPRAY-VST3-Windows
-          path: build/SPRAY_artifacts/Release/VST3
+          path: build/SPRAY_artefacts/Release/VST3/** 
