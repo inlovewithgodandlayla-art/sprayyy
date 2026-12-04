@@ -1,0 +1,20 @@
+name: Build SPRAY VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPRAY-VST3-Windows
+          path: build/SPRAY_artefacts/Release/VST3
